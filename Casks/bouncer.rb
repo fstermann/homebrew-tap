@@ -1,6 +1,6 @@
 cask "bouncer" do
-  version "0.8.0"
-  sha256 "8f2992002df8b8a9308278325b7de6abc9ee4910abdb73ff1e326d9c6d1336a4"
+  version "0.9.0"
+  sha256 "514eb7e037f42039882d155ca373cef29ba82cfa8061633a54a635edc6d495ee"
 
   url "https://github.com/fstermann/bouncer/releases/download/v#{version}/Bouncer-#{version}.dmg"
   name "Bouncer"
