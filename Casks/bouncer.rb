@@ -4,7 +4,7 @@ cask "bouncer" do
 
   url "https://github.com/fstermann/bouncer/releases/download/v#{version}/Bouncer-#{version}.dmg"
   name "Bouncer"
-  desc "Menu bar manager"
+  desc "Menu bar app for hidden icons, todos, notes, windows and Claude"
   homepage "https://github.com/fstermann/bouncer"
 
   livecheck do
