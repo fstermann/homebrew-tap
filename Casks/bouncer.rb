@@ -17,16 +17,20 @@ cask "bouncer" do
   app "Bouncer.app"
 
   # Marks the install so Bouncer defers updates to `brew upgrade` and keeps Sparkle off.
-  postflight do
-    system_command "/usr/bin/defaults",
-                   args: ["write", "com.bouncer.app", "InstalledViaHomebrew", "-bool", "true"]
+  postflight_steps do
+    run "/usr/bin/defaults",
+        args:           ["write", "com.bouncer.app", "InstalledViaHomebrew", "-bool", "true"],
+        writable_paths: "Library/Preferences",
+        writable_base:  :home
   end
 
   # Clear the marker on removal so a later direct download isn't misread as brew-managed.
-  uninstall_postflight do
-    system_command "/usr/bin/defaults",
-                   args:         ["delete", "com.bouncer.app", "InstalledViaHomebrew"],
-                   must_succeed: false
+  uninstall_postflight_steps do
+    run "/usr/bin/defaults",
+        args:           ["delete", "com.bouncer.app", "InstalledViaHomebrew"],
+        must_succeed:   false,
+        writable_paths: "Library/Preferences",
+        writable_base:  :home
   end
 
   uninstall quit: "com.bouncer.app"
